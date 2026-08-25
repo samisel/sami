@@ -1,0 +1,27 @@
+# منع تنفيذ أي كود داخل مجلد الرفع نهائيًا - حماية من رفع ملفات خبيثة
+
+# Apache 2.4+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|pht|phar|cgi|pl|py|sh|exe|htaccess|htm|html|js)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+# Apache 2.2 (توافقية)
+<IfModule !mod_authz_core.c>
+    <FilesMatch "\.(php|php3|php4|php5|php7|phtml|pht|phar|cgi|pl|py|sh|exe|htaccess|htm|html|js)$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>
+
+# تعطيل تفسير PHP نهائيًا داخل هذا المجلد (لبعض إعدادات cPanel)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+
+Options -Indexes -ExecCGI
